@@ -2,12 +2,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Be My Valentine?</title>
+<title>For Nimisha ❤️</title>
 <style>
     body {
+        margin: 0;
         text-align: center;
         font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
         height: 100vh;
         overflow: hidden;
     }
@@ -15,7 +16,7 @@
     h1 {
         margin-top: 100px;
         font-size: 2.5em;
-        color: #fff;
+        color: white;
     }
 
     .btn {
@@ -25,19 +26,19 @@
         border-radius: 30px;
         cursor: pointer;
         position: absolute;
-        transition: 0.2s;
+        transition: 0.15s ease;
     }
 
     #yes {
-        background-color: #ff4d6d;
+        background-color: #ff2e63;
         color: white;
-        left: 45%;
+        left: 40%;
         top: 60%;
     }
 
     #no {
         background-color: white;
-        color: #ff4d6d;
+        color: #ff2e63;
         left: 55%;
         top: 60%;
     }
@@ -47,18 +48,22 @@
         font-size: 24px;
         color: white;
         display: none;
+        padding: 20px;
     }
 </style>
 </head>
 
 <body>
 
-<h1>Will you be my Valentine? ❤️</h1>
+<h1>Nimisha ❤️<br>Will you be my Valentine?</h1>
 
 <button id="yes" class="btn">Yes 💘</button>
 <button id="no" class="btn">No 😢</button>
 
-<div id="message">YAYYY!!! I knew it!! 💖🥰</div>
+<div id="message">
+    YAYYY!!! I knew it!! 💖🥰<br><br>
+    See you at a café date in Delhi? ☕✨
+</div>
 
 <script>
 const noButton = document.getElementById("no");
@@ -70,22 +75,42 @@ const texts = [
     "No? Are you sureee? 😳",
     "Pleaaseee say yesss 🥺",
     "Think again 😌",
-    "I'm waiting 👀"
+    "You don’t mean that 👀",
+    "Hover harder 😂"
 ];
 
-noButton.addEventListener("mouseover", moveButton);
-noButton.addEventListener("click", moveButton);
-
+// AGGRESSIVE DODGE FUNCTION
 function moveButton() {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 50);
+    const buttonWidth = noButton.offsetWidth;
+    const buttonHeight = noButton.offsetHeight;
 
-    noButton.style.left = x + "px";
-    noButton.style.top = y + "px";
+    const maxX = window.innerWidth - buttonWidth;
+    const maxY = window.innerHeight - buttonHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
 
     const randomText = texts[Math.floor(Math.random() * texts.length)];
     noButton.innerText = randomText;
 }
+
+// On laptop hover
+noButton.addEventListener("mouseenter", moveButton);
+
+// On mobile tap
+noButton.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+// Just in case someone tries clicking fast
+noButton.addEventListener("click", function(e){
+    e.preventDefault();
+    moveButton();
+});
 
 yesButton.addEventListener("click", function() {
     message.style.display = "block";
